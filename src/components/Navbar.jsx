@@ -1,81 +1,76 @@
-import { useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import { useEffect, useRef, useState } from "react";
+import { navItems } from "../data/portfolio";
+import { SocialLinks } from "./SocialLinks";
 
-export const Navbar = ({ menuOpen, setMenuOpen }) => {
+export const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
+
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-  }, [menuOpen]);
+    if (!open) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
-    <nav className="fixed top-0 w-full z-40 bg-[rgba(10, 10, 10, 0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
-          <a href="#home" className="font-mono text-xl font-bold text-white">
-            {" "}
-            Bethany<span className="text-pink-300">.doescode</span>{" "}
+    <header className="fixed top-0 z-40 w-full border-b border-line bg-ink/90 backdrop-blur-md">
+      <nav aria-label="Main" className="shell">
+        <div className="flex h-16 items-center justify-between">
+          <a href="#home" className="py-2 font-mono text-lg font-bold">
+            Bethany<span className="text-pink">.doescode</span>
           </a>
 
-          <div
-            className="w-7 h-5 relative cursor-pointer z-40 md:hidden"
-            onClick={() => setMenuOpen((prev) => !prev)}
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(!open)}
+            className="-mr-3 min-h-11 cursor-pointer px-3 font-mono text-sm font-semibold text-pink lg:hidden"
           >
-            &#9776;
-          </div>
+            {open ? "Close" : "Menu"}
+          </button>
 
-          <div className="hidden md:flex items-center space-x-8">
-            <a
-              href="#home"
-              className="text-grey-300 hover:text-pink-300 transition-colors"
-            >
-              Home
-            </a>
-
-            <a
-              href="#about"
-              className="text-grey-300 hover:text-pink-300 transition-colors"
-            >
-              About
-            </a>
-
-            <a
-              href="#projects"
-              className="text-grey-300 hover:text-pink-300 transition-colors"
-            >
-              Projects
-            </a>
-
-            <a
-              href="#contact"
-              className="text-grey-300 hover:text-pink-300 transition-colors"
-            >
-              Contact
-            </a>
-            <div className="flex gap-4">
-              {/* GitHub */}
+          <div className="hidden items-center gap-7 lg:flex">
+            {navItems.map(({ label, id }) => (
               <a
-                href="https://github.com/Bethanydoescode"
-                target="_blank"
-                rel="noreferrer"
-                className="text-gray-800 hover:text-pink-500 transition duration-200 text-2xl"
-                title="GitHub"
+                key={id}
+                href={`#${id}`}
+                className="py-2 text-[0.9375rem] transition-colors hover:text-pink"
               >
-                <FontAwesomeIcon icon={faGithub} />
+                {label}
               </a>
-
-              {/* LinkedIn */}
-              <a
-                href="https://www.linkedin.com/in/bethanyvmills/"
-                target="_blank"
-                rel="noreferrer"
-                className="text-gray-800 hover:text-pink-500 transition duration-200 text-2xl"
-                title="LinkedIn"
-              >
-                <FontAwesomeIcon icon={faLinkedin} />
-              </a>
-            </div>
+            ))}
+            <SocialLinks />
           </div>
         </div>
-      </div>
-    </nav>
+
+        <div
+          id="mobile-menu"
+          hidden={!open}
+          className="border-t border-line py-4 lg:hidden"
+        >
+          {navItems.map(({ label, id }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={() => setOpen(false)}
+              className="block py-3 font-mono text-xl font-semibold"
+            >
+              {label}
+            </a>
+          ))}
+          <div className="-ml-3 mt-2">
+            <SocialLinks />
+          </div>
+        </div>
+      </nav>
+    </header>
   );
 };

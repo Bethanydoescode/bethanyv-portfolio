@@ -1,83 +1,34 @@
-# 🌐 Developer Portfolio
+# Bethany Mills: developer portfolio
 
-Welcome to my portfolio repository! This project showcases a collection of my work as a full-stack developer, highlighting my skills in frontend design, backend development, and systems integration.
+One-page portfolio built with React, Vite, and Tailwind CSS.
 
-This portfolio is a central place to demonstrate my technical abilities, problem-solving mindset, and growth as a developer.
+Live site: https://bethanydoescode.github.io/bethanyv-portfolio/
 
-# ✨ Features
+## Run it locally
 
-Responsive and modern UI
-
-Interactive client-side animations
-
-Contact form with EmailJS integration
-
-Project showcases with descriptions and links
-
-Clean, modular codebase
-
-Built with scalability and maintainability in mind
-
-# 🛠️ Tech Stack
-
-## Frontend
-
-React
-
-Tailwind CSS
-
-JavaScript (ES6+)
-
-## Backend / Tools
-
-EmailJS
-
-Git & GitHub
-
-Vite
-
-⚠️ Note: Some projects include frontend-only backups of applications where backend services (.NET APIs or databases) are not currently connected.
-
-# 🚀 Getting Started
-Clone the repo
-git clone https://github.com/bethanydoescode/bethanyv-portfolio.git
-cd your-repo-name
-
-Install dependencies
+```bash
 npm install
-
-Run locally
 npm run dev
+```
 
-# 🔑 Environment Variables
+## Update the content
 
-This project uses EmailJS for the contact form. Create a .env file in the project root and add:
+- Text, links, jobs, projects, and skills: `src/data/portfolio.js`
+- Project screenshots: `public/work/`
+- Resume download: replace `public/Bethany-Mills-Resume.pdf`
 
-VITE_SERVICE_ID=your_service_id
-VITE_TEMPLATE_ID=your_template_id
-VITE_PUBLIC_KEY=your_public_key
+## Contact form
 
+The form sends through EmailJS. To use it locally, create a `.env` file:
 
-Restart the dev server after creating the file.
+```
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
 
-# 📁 Project Structure
-src/
-├── components/
-├── pages/
-├── assets/
-├── styles/
-└── main.jsx
+The deployed site reads the same names from GitHub Actions secrets.
 
-# 📬 Contact
+## Deploy
 
-Want to connect?
-
-You can reach me through the contact form on the site or via GitHub.
-
-# 📌 About This Repository
-
-This portfolio is an evolving project and will continue to grow as I improve my skills and add new features. Feedback and suggestions are always welcome!
-
-# 🖤 Thanks for Visiting
-
-If you like this project, consider giving it a star ⭐
+Pushing to `main` lints, builds, and publishes to GitHub Pages.

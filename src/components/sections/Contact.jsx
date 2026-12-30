@@ -1,94 +1,84 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { links } from "../../data/portfolio";
+
+const Field = ({ label, name, multiline, ...props }) => {
+  const shared = { id: name, name, required: true, className: "field" };
+  return (
+    <div>
+      <label htmlFor={name} className="mb-2 block font-medium">
+        {label}
+      </label>
+      {multiline ? (
+        <textarea {...shared} {...props} />
+      ) : (
+        <input {...shared} {...props} />
+      )}
+    </div>
+  );
+};
 
 export const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [status, setStatus] = useState("idle");
 
-  //   const serviceId = import.meta.env.VITE_SERVICE_ID;
-  //   const templateId = import.meta.env.VITE_TEMPLATE_ID;
-  //   const publicKey = import.meta.env.VITE_PUBLIC_KEY;
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    emailjs
-      .sendForm(
+    const form = e.currentTarget;
+    setStatus("sending");
+    try {
+      await emailjs.sendForm(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        e.target,
+        form,
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      )
-      .then((result) => {
-        alert("Message Sent!");
-        setFormData({ name: "", email: "", message: "" });
-      })
-      .catch(() => alert("Oops! Something went wrong. Please try again."));
+      );
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
-    <section
-      id="contact"
-      className="min-h-screen flex items-center justify-center py-20"
-    >
-      <div className="px-4 w-150">
-        <h2 className="text-3xl font-bold mb-8 bg-linear-to-r from-pink-200 to-pink-500 bg-clip-text text-transparent">
-          Get in Touch
-        </h2>
-        <form className="space-y-6" onSubmit={handleSubmit}>
-          <div className="relative">
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required
-              value={formData.name}
-              className="w-full bg-white/5 border border-white transition focus:outline-none focus:border-pink-300 focus:bg-pink-500/5"
-              placeholder="Name..."
-              onChange={(e) =>
-                setFormData({ ...formData, name: e.target.value })
-              }
-            />
-          </div>
-
-          <div className="relative">
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              value={formData.email}
-              className="w-full bg-white/5 border border-white transition focus:outline-none focus:border-pink-300 focus:bg-pink-500/5"
-              placeholder="example@email.com"
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
-            />
-          </div>
-
-          <div className="relative">
-            <textarea
-              id="message"
-              name="message"
-              required
-              rows={5}
-              value={formData.message}
-              className="w-full bg-white/5 border border-white transition focus:outline-none focus:border-pink-300 focus:bg-pink-500/5"
-              placeholder="Your Message..."
-              onChange={(e) =>
-                setFormData({ ...formData, message: e.target.value })
-              }
-            />
-          </div>
+    <section id="contact" className="section border-t border-line bg-surface">
+      <div className="shell grid gap-12 lg:grid-cols-2">
+        <div>
+          <h2 className="section-title">Let's talk</h2>
+          <p className="mt-5 max-w-md text-lg text-muted">
+            Hiring, or have a project in mind? Send me a message here or reach
+            me on LinkedIn.
+          </p>
+          <a
+            href={links.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="button button-line mt-7"
+          >
+            Message me on LinkedIn
+          </a>
+        </div>
+        <form className="space-y-5" onSubmit={handleSubmit}>
+          <Field label="Name" name="name" type="text" autoComplete="name" />
+          <Field label="Email" name="email" type="email" autoComplete="email" />
+          <Field label="Message" name="message" multiline rows={5} />
           <button
             type="submit"
-            className="w-full bg-pink-300 text-white py-3 px-6 rounded font-medium transition relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_2px_8px_rgba(170, 51, 106, 0.1)]"
+            disabled={status === "sending"}
+            className="button button-solid w-full"
           >
-            Send Message
+            {status === "sending" ? "Sending…" : "Send message"}
           </button>
+          <div aria-live="polite">
+            {status === "sent" && (
+              <p className="font-medium">Message sent. Thank you!</p>
+            )}
+            {status === "error" && (
+              <p className="font-medium text-pink">
+                Your message didn't send. Please try again, or message me on
+                LinkedIn.
+              </p>
+            )}
+          </div>
         </form>
       </div>
     </section>

@@ -1,39 +1,173 @@
 @import "tailwindcss";
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  font-family: "Google Sans Code", monospace;
-  background: #0a0a0a;
-  color: #f3f4f6;
+@theme {
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, monospace;
+
+  --color-ink: #0b080a;
+  --color-surface: #161114;
+  --color-line: #35292f;
+  --color-text: #f8eff3;
+  --color-muted: #b9a9b1;
+  --color-pink: #ff9ccb;
+  --color-hot: #ff5cab;
 }
 
-@layer utilities {
-  @keyframes loading {
-    0% {
-      transform: translateX(-100%);
-    }
-    100% {
-      transform: translateX(250%);
-    }
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: var(--color-ink);
+    color-scheme: dark;
   }
 
-  .animate-loading-bar {
-    animation: loading 0.8s ease infinite;
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pink);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-hot);
+    color: var(--color-ink);
   }
 }
 
-/* Reveal On Scroll */
 @layer components {
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+  .shell {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+  .section {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  .section-title {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.625rem 1.375rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-pink);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: background-color 180ms, color 180ms;
+  }
+
+  .button-solid {
+    background: var(--color-pink);
+    color: var(--color-ink);
+  }
+
+  .button-solid:hover {
+    background: var(--color-text);
+    border-color: var(--color-text);
+  }
+
+  .button-line {
+    color: var(--color-pink);
+  }
+
+  .button-line:hover {
+    background: var(--color-pink);
+    color: var(--color-ink);
+  }
+
+  .button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #806a75;
+    border-radius: 0.375rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .field:focus {
+    outline: 2px solid var(--color-pink);
+    outline-offset: 1px;
+  }
+
+  /* Ticket: notches are cut where the stub meets the body. */
+  .ticket {
+    --notch: 0.75rem;
+    --stub: 8.5rem;
+    background: var(--color-pink);
+    color: var(--color-ink);
+    border-radius: 0.75rem;
+    mask:
+      radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub)), #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub)), #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+
+  .ticket-stub {
+    height: var(--stub);
+    border-top: 2px dashed rgb(11 8 10 / 0.45);
+  }
+}
+
+/* Motion is an enhancement: without support, everything is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-wrap {
+    animation: ticket-in 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes ticket-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2.5rem) rotate(0deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.25;
+    transform: translateY(1.5rem);
   }
 }

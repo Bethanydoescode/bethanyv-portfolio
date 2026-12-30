@@ -1,31 +1,31 @@
-import { useState } from "react";
-import { LoadingScreen } from "./components/LoadingScreen";
 import { Navbar } from "./components/Navbar";
-import { MobileMenu } from "./components/MobileMenu";
+import { Footer } from "./components/Footer";
 import { Home } from "./components/sections/Home";
-import { About } from "./components/sections/About";
+import { Area15 } from "./components/sections/Area15";
+import { Experience } from "./components/sections/Experience";
 import { Projects } from "./components/sections/Projects";
+import { Skills } from "./components/sections/Skills";
 import { Contact } from "./components/sections/Contact";
-import "./index.css";
 
 function App() {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <>
-      {!isLoaded && <LoadingScreen onComplete={() => setIsLoaded(true)} />}{" "}
-      <div
-        className={`min-h-screen transition-opacity duration-700 ${
-          isLoaded ? "opacity-100" : "opacity-0"
-        } bg-black text-gray-100`}
+      <a
+        href="#main"
+        className="button button-solid fixed left-4 top-3 z-50 -translate-y-24 focus:translate-y-0"
       >
-        <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-        <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main">
         <Home />
-        <About />
+        <Area15 />
+        <Experience />
         <Projects />
+        <Skills />
         <Contact />
-      </div>
+      </main>
+      <Footer />
     </>
   );
 }
