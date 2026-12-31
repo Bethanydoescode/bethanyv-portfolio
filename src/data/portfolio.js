@@ -103,6 +103,19 @@ export const experience = [
 
 export const projects = [
   {
+    title: "Las Vegas Pain Institute",
+    story: [
+      { label: "Problem", text: "A pain management group with four clinics needed to move its website off WordPress." },
+      { label: "What I built", text: "A Next.js site with a page for each clinic, an appointment form that asks which location patients prefer, and a script to move news posts from WordPress into Sanity." },
+      { label: "Result", text: "Patients can find their nearest clinic and request an appointment online, and content can be updated without a code change." },
+    ],
+    tech: ["Next.js", "TypeScript", "Sanity", "Tailwind CSS"],
+    image: "work/pain-institute.webp",
+    alt: "Las Vegas Pain Institute homepage with an aerial photo of the clinic",
+    href: "https://www.lasvegaspaininstitutes.com",
+    linkLabel: "Visit site",
+  },
+  {
     title: "Golf Villa Diamante",
     story: [
       { label: "Problem", text: "A 14-guest villa in Cabo San Lucas needed a website that turned visitors into direct bookings." },
