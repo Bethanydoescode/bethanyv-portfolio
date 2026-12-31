@@ -4,15 +4,17 @@ import { TechList } from "../TechList";
 const ProjectCard = ({ project }) => {
   const { title, story, tech, image, alt, href, linkLabel } = project;
   return (
-    <article className="rise grid overflow-hidden rounded-lg border border-line bg-surface lg:grid-cols-2">
-      <img
-        src={`${import.meta.env.BASE_URL}${image}`}
-        alt={alt}
-        width="1200"
-        height="750"
-        loading="lazy"
-        className="aspect-video h-full w-full border-b border-line object-cover object-bottom lg:border-b-0 lg:border-r lg:object-left-bottom"
-      />
+    <article className={`rise grid overflow-hidden rounded-lg border border-line bg-surface ${image ? "lg:grid-cols-2" : ""}`}>
+      {image && (
+        <img
+          src={`${import.meta.env.BASE_URL}${image}`}
+          alt={alt}
+          width="1200"
+          height="750"
+          loading="lazy"
+          className="aspect-video h-full w-full border-b border-line object-cover object-bottom lg:border-b-0 lg:border-r lg:object-left-bottom"
+        />
+      )}
       <div className="flex flex-col p-6 lg:p-8">
         <h3 className="text-2xl font-semibold">{title}</h3>
         <dl className="mb-6 mt-4 space-y-3">
@@ -24,15 +26,17 @@ const ProjectCard = ({ project }) => {
           ))}
         </dl>
         <TechList items={tech} />
-        <a
-          href={href}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${linkLabel}: ${title}`}
-          className="mt-auto self-start pb-1 pt-6 font-semibold underline decoration-pink decoration-2 underline-offset-4 transition-colors hover:text-pink"
-        >
-          {linkLabel}
-        </a>
+        {href && (
+          <a
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${linkLabel}: ${title}`}
+            className="mt-auto self-start pb-1 pt-6 font-semibold underline decoration-pink decoration-2 underline-offset-4 transition-colors hover:text-pink"
+          >
+            {linkLabel}
+          </a>
+        )}
       </div>
     </article>
   );

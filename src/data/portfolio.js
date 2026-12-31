@@ -20,6 +20,7 @@ export const area15 = {
   // Add a { value, label } entry here to show another number.
   stats: [
     { value: "$2.4M", label: "in ticket sales in the first six weeks" },
+    { value: "30K+", label: "kiosk transactions per day" },
     { value: "2", label: "developers built it, and I'm one of them" },
     { value: "3", label: "ways to buy: web, kiosk, point of sale" },
   ],
@@ -102,24 +103,11 @@ export const experience = [
 
 export const projects = [
   {
-    title: "Vegas Treehouse",
-    story: [
-      { label: "Problem", text: "A Las Vegas dispensary needed its full menu online, with ordering that customers could finish themselves." },
-      { label: "What I built", text: "A Dutchie integration that keeps the menu in sync and handles ordering and checkout, plus performance and local SEO work." },
-      { label: "Result", text: "Customers can browse the menu and place an order before they get to the store." },
-    ],
-    tech: ["Dutchie", "Ecommerce", "SEO"],
-    image: "work/treehouse.webp",
-    alt: "Vegas Treehouse homepage with the headline Your night starts here",
-    href: "https://vegastreehouse.com",
-    linkLabel: "Visit site",
-  },
-  {
     title: "Golf Villa Diamante",
     story: [
       { label: "Problem", text: "A 14-guest villa in Cabo San Lucas needed a website that turned visitors into direct bookings." },
       { label: "What I built", text: "A photo-heavy WordPress and WooCommerce site with calendar scheduling and Stripe payments." },
-      { label: "Result", text: "Guests can see the villa, pick their dates, and pay in one place." },
+      { label: "Result", text: "The villa gets extra direct bookings through the site every month." },
     ],
     tech: ["WordPress", "WooCommerce", "Stripe"],
     image: "work/golf.webp",
@@ -139,6 +127,16 @@ export const projects = [
     alt: "Webify homepage with a client website shown on a desktop browser and a phone",
     href: "https://www.webifymediamarketing.com",
     linkLabel: "Visit site",
+  },
+  {
+    // No image or link: the current vegastreehouse.com was built by someone else.
+    title: "Vegas Treehouse (earlier site)",
+    story: [
+      { label: "Problem", text: "A Las Vegas dispensary needed its full menu online, with ordering that customers could finish themselves." },
+      { label: "What I built", text: "A WordPress site with a Dutchie integration for menu sync, ordering, and checkout, plus performance and local SEO work." },
+      { label: "Result", text: "Customers could browse the menu and place an order before they got to the store. The site has since been replaced." },
+    ],
+    tech: ["WordPress", "PHP", "Dutchie", "SEO"],
   },
 ];
 

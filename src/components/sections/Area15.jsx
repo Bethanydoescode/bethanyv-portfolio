@@ -54,7 +54,7 @@ export const Area15 = () => (
         />
       </div>
 
-      <dl className="mt-16 grid gap-8 sm:grid-cols-3">
+      <dl className="mt-16 grid grid-cols-2 gap-8 lg:grid-cols-4">
         {area15.stats.map(({ value, label }) => (
           <div key={label} className="flex flex-col-reverse justify-end">
             <dt className="mt-2 max-w-56 text-muted">{label}</dt>
